@@ -3,7 +3,7 @@
 
 <h2>Description</h2>
 This walk-through demonstrates how to run incident response to a data breach at a major global company, how to contain the threat, prevent further breaches through the same vulnerable pathways, and how recover compromised, malware-infected virtual machines (VMs, in this case virtual servers) on Google Cloud Platform (GCP). I completed this simulation on GCP as my capstone project in the Google Cloud Cybersecurity certificate training program created by Google Cloud and taught by Google Cloud Security staff. 
-<br>
+<br/>
 In this walk-through, I use Google Cloud Security Command Center to conduct a PCI DSS compliance scan of my Virtual Private Cloud (VPC) virtual machine instances, storage buckets, and virtual private network (VPN) firewall rules to examine configuration violations findings that led to the breach. I then stop and tear down a virtual machine that was infected with malware during the breach and restore it from a last-known-clean VM snapshot (a backup of the same virtual server). I remediate various critical and high risk vulnerabilities on the restored VM, close off public access to a storage bucket exposed to the public internet, and set uniform policies on the bucket. Finally, I restrict access to the VPC by creating more narrow firewall SSH and RDP allow-rules that are auditable through enabled logging. While this is a simulated scenario, the project takes place in a live VPC on GCP, and all activities make use of real GCP security, configuration, and architectural deployment tools in the Google Cloud Console and Security Command Center.
 
 <h2>Scenario</h2>
