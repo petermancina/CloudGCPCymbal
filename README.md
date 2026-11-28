@@ -211,50 +211,44 @@ I then click Create and see the new VM cc-app-02 in the VM Instances list below 
 
 To enable secure boot on the restored VM, I stop it.
 
-#IMAGE 22
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/xYoU6Nq.png" height="100%" width="100%" alt="Stopping restored VM"/>
 </p>
 
 And then I click on the cc-app-02 link in the VM instances list
 
-#IMAGE 23
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/Ikk1vX7.png" height="100%" width="100%" alt="Click on the cc-app-02 link"/>
 </p>
 
 That takes me to the cc-app-02 instance page, where I click Edit
 
-#IMAGE 23
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/Y1qocN8.png" height="100%" width="100%" alt="Click edit on the VM page"/>
 </p>
 
 And then I scroll down to the Security and Access section where I see Turn on Secure Boot is unchecked
 
-#IMAGE 24
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/lzYcd9V.png" height="100%" width="100%" alt="Unchecked Turn on Secure Boot"/>
 </p>
 
 I check the box next to Turn on Secure Boot and click Save
 
-#IMAGE 25
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/nNQAnLw.png" height="100%" width="100%" alt="Check the Turn on Secure Boot box"/>
 </p>
 
 With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking Start/Resume
 
-#IMAGE 26
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/yZt6kMH.png" height="100%" width="100%" alt="Restart the restored VM"/>
 </p>
 
 
@@ -262,18 +256,16 @@ With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the bo
 
 Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the three (more) dots in the Connect column on the cc-app-01 line, and click Delete.
 
-#IMAGE 27
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/oFRSz2H.png" height="100%" width="100%" alt="Click on the three dots to delete"/>
 </p>
 
 I can see now that the infected app has been deleted from my VM instances list.
 
-#IMAGE 28
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/rE5pH7Y.png" height="100%" width="100%" alt="Infected app has been deleted"/>
 </p>
 
 <h3>Step 3: Harden the Exposed Cloud Storage Bucket</h3>
@@ -282,70 +274,62 @@ I can now make sure that Cymbal Retail's internal data can't be accessed from th
 
 First thing that I do is navigate to the storage buckets page by using the Google Cloud Console's navigation menu, clicking on Cloud Storage, and then Buckets. This will show me a list of the buckets in Cymbal Retail's Google Cloud VPC. 
 
-#IMAGE 28
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/YoIrSuW.png" height="100%" width="100%" alt="Storage buckets list"/>
 </p>
 
 I click on the misconfigured bucket name link which opens the bucket's page
 
-#IMAGE 29
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/wvvcY8q.png" height="100%" width="100%" alt="Click on bucket name link"/>
 </p>
 
 Inside of this publicly accessible bucket is a CSV file named myfile.csv - this is an artifact of the attack and contains the sensitive information that was dumped by the malicious attacker. 
 
 To close off access to this bucket so that members of the public internet cannot access its contents, I click on the Permissions tab and then in the Public Access tile, I click on Prevent public access.
 
-#IMAGE 30
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/o7b9xwJ.png" height="100%" width="100%" alt="Click on Prevent public access"/>
 </p>
 
 This opens a confirm box where I then click Confirm
 
-#IMAGE 31
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/6oX9klI.png" height="100%" width="100%" alt="Click on Confirm in the confirm box"/>
 </p>
 
 Next, I change the manner in which the access policy is applied to the bucket. It is currently set to Fine Grained which is for setting individual policies for individual objects in the bucket. I want to change it to Uniform so that the restricted access policy applies at the bucket-level to the bucket as a whole and to all objects inside it. 
 
-#IMAGE 32
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/rS5cfpA.png" height="100%" width="100%" alt="Click on Uniform radio button"/>
 </p>
 
 I also want to restrict which authenticated users have access to the bucket and its contents. Currently, allUsers are listed as principals of the bucket but really, only certain groups in Cymbal Retail should have access to this bucket. 
 
 To do that, I find the allUsers line in the Bucket details Permissions list, check the box next to the allUsers principal and the edit pencil on that line next to the Inheritance column.
 
-#IMAGE 32
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/JgEV2kT.png" height="100%" width="100%" alt="Click on allUsers in the bucket Permissions list"/>
 </p>
 
 In the edit page that opens, to the right of the Storage Legacy Bucket Reader role, I click the trash can icon to delete the role and then I click Save.
 
-#IMAGE 33
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/MpBCVkt.png" height="100%" width="100%" alt="Delete allUsers role"/>
 </p>
 
 I then check to see that the allUsers Principal has been removed from the bucket Permissions list while others who should have access to the bucket are still on the list.
 
-#IMAGE 34
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/GrPmjFP.png" height="100%" width="100%" alt="allUsers has been removed from Permissions"/>
 </p>
 
 <h3>Step 4. Harden the Firewall</h3>
@@ -354,58 +338,51 @@ I can now finish the hardening remediation plan by limiting port access for RDP 
 
 To get to the misconfigured VPC Firewall rules, I go to the Google Cloud Console's Navigation menu, then I click on VPC network, and then Firewall.
 
-#IMAGE 35
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/HURwArk.png" height="100%" width="100%" alt="Navigate to the Firewall ruleset"/>
 </p>
 
 I then click on + Create firewall policy to make the more restricted SSH and RDP firewall policy that I will call limit-ports. In the Firewall Rule Details form boxes, I provide a description and turn on logging so that going forward if anyone attempts to access our restored VM through an SSH or RDP connection, that we can audit how the Firewall allowed or denied them. We also specify that this rule only allows connections to VMs with the cc tag by typing cc into the Target Tags box. 
 
-#IMAGE 36
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/Ak1qAzM.png" height="100%" width="100%" alt="Create new firewall rule config page"/>
 </p>
 
 We then specify the allowed IP range that can connect to the cc-tagged VMs over SSH and RDP by typing 35.235.240.0/20 in the Source IPv4 ranges box and 22,3389 in the TCP Ports box and Create.
 
-#IMAGE 37
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/DHzazXo.png" height="100%" width="100%" alt="Specify the allowed range and ports"/>
 </p>
 
 Once the more restrictive SSH and RDP allow rule is created, I see it at the top of the VPC firewall rule set.
 
-#IMAGE 38
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/c41fjzO.png" height="100%" width="100%" alt="New rule in the top of the firewall ruleset"/>
 </p>
 
 I am now free to delete the other more permissive SSH and RDP rules, and I will also delete the ingress ICMP rule from all public IP ranges which allows for external reconnaissance of our VPC through ping requests. I click on the filter boxes next to these three rules and click Delete.
 
-#IMAGE 39
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/Z6pr0vn.png" height="100%" width="100%" alt="Firewall rules to delete are selected"/>
 </p>
 
 This triggers a Delete confirmation box where I click Delete again.
 
-#IMAGE 40
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/ZWX3v4T.png" height="100%" width="100%" alt="Delete confirm page"/>
 </p>
 
 Once deleted, I see only the remaining more restrictive rules
 
-#IMAGE 41
 <p align="center">
 <br/>
-<img src="" height="100%" width="100%" alt=""/>
+<img src="https://i.imgur.com/BF6OO9V.png" height="100%" width="100%" alt="Resulting firewall ruleset"/>
 </p>
 
 
