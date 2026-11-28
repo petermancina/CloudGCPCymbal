@@ -178,7 +178,7 @@ I see that cc-app01-snapshot is now designated on what was the Image line, but w
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/IXFXqAn.png" height="100%" width="100%" alt="Snapshot is now listed in image place"/>
+<img src="https://i.imgur.com/IXFXqAn.png" height="60%" width="60%" alt="Snapshot is now listed in image place"/>
 </p>
 
 In the Networking section, I now assign the cc tag to this VM so that later when changing those overly permissive SSH and RDP firewall rules, I can make an allow rule that restricts SSH and RDP access to this target VM only by certain administrators. 
