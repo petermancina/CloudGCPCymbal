@@ -21,7 +21,7 @@ The first thing I do is login to the company's Google Cloud Console for the VPC.
 
 <h4>1a. Check the VPC Risk Misconfigurations List</h4>
 
-I then navigate to the Security Command Center to look at the Risk exposure of this VPC in Risk -> Misconfigurations and see that there are High risk misconfiguration findings in the Firewall, a compute instance (a virtual machine/server), and a storage bucket. 
+I then navigate to the Security Command Center to look at the Risk exposure of this VPC in <b>Risk -> Misconfigurations</b> and see that there are High risk misconfiguration findings in the Firewall, a compute instance (a virtual machine/server), and a storage bucket. 
 
 <p align="center">
 <br/>
@@ -34,7 +34,7 @@ While there are also medium- and low-level findings, I want to hone in on the hi
 
 Also, since this compromise accessed systems that included credit card information of our customers, I am going to run a PCI DSS compliance scan and see where the VPC is out of compliance. PCI DSS stands for Payment Card Industry Data Security Standard and sets out various requirements for our company to securely handle customer payment-card information.
 
-To do this in the Google Cloud Security Command Center, I click on the Security menu, then Compliance, and then in the PCI DSS 3.2.1 tile, I click View details.
+To do this in the Google Cloud Security Command Center, I click on the <b>Security menu</b>, then <b>Compliance</b>, and then in the <b>PCI DSS 3.2.1</b> tile, I click <b>View details</b>.
 
 <p align="center">
 <br/>
@@ -46,9 +46,9 @@ To do this in the Google Cloud Security Command Center, I click on the Security 
 <img src="https://i.imgur.com/yREcEko.png" height="100%" width="100%" alt="PCI DSS findings list"/>
 </p>
 
-I filter the findings by clicking on the Findings column so all non-compliant findings filter to the top.
+I filter the findings by clicking on the <b>Findings</b> column so all non-compliant findings filter to the top.
 
-I then expand each of the non-compliant findings so I can see more detail.
+I then expand each of the <b>non-compliant</b> findings so I can see more detail.
 
 <p align="center">
 <br/>
@@ -69,7 +69,7 @@ Now that I have a sense of what is listed in the PCI DSS report, I will turn bac
 
 <h5>Storage Bucket</h5>
 
-First, I'll take a look at the storage bucket issues. In the Security Command Center, I go to Findings, and in the Quick filters panel, in the Resource Type section, I check the box Google Cloud storage bucket. There I see three entries - Public bucket ACL which means our storage bucket with our internal data is open for anyone on the internet to access (Yikes!!); Bucket policy only disabled (no one has set a policy to restrict access to this bucket); and Bucket logging disabled, so we have no way of tracking any activities on this bucket. This could have been our oversight in setting up this storage bucket or the attacker may have disabled logging so that their activities were not documented as they stole our internal data.
+First, I'll take a look at the storage bucket issues. In the Security Command Center, I go to <b>Findings</b>, and in the <b>Quick filters</b> panel, in the <b>Resource Type</b> section, I check the box <b>Google Cloud storage bucket</b>. There I see three entries - <b>Public bucket ACL</b> which means our storage bucket with our internal data is open for anyone on the internet to access (Yikes!!); <b>Bucket policy only disabled</b> (no one has set a policy to restrict access to this bucket); and <b>Bucket logging disabled</b>, so we have no way of tracking any activities on this bucket. This could have been our oversight in setting up this storage bucket or the attacker may have disabled logging so that their activities were not documented as they stole our internal data.
 
 <p align="center">
 <br/>
@@ -82,14 +82,14 @@ One thing is for sure, I need to remove public access to our internal data by di
 
 <h5>Compute Instance (VM)</h5>
 
-Next, I will look at the details about the Misconfigured Compute Instance. In the same console, I just unclick the Google Cloud storage bucket check in the Resource Type section of the Quick filters panel, and now check the box next to Google compute instance. 
+Next, I will look at the details about the Misconfigured Compute Instance. In the same console, I just unclick the <b>Google Cloud storage</b> bucket check in the <b>Resource Type</b> section of the <b>Quick filters</b> panel, and now check the box next to <b>Google compute instance</b>. 
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/6TLGaWL.png" height="100%" width="100%" alt="Compute Instance misconfigurations list"/>
 </p>
 
-In the Resource display name, I see that the problematic VM is cc-app-01, and it looks like it reached out to a bad web domain hosting malware and got infected. It also doesn't have secure boot enabled so if it is booted up, the system doesn't check if the code that it is booting is authorized, so malware can load at boot-time, compromising the VM. It's also using a default service account that has a wide range of access rather than a more restricted scope of privileges. The VM is using a public IP address, allowing external actors to directly access it, and it has full access to all Google Cloud APIs.
+In the Resource display name, I see that the problematic VM is <b>cc-app-01</b>, and it looks like it reached out to a bad web domain hosting malware and got infected. It also doesn't have secure boot enabled so if it is booted up, the system doesn't check if the code that it is booting is authorized, so malware can load at boot-time, compromising the VM. It's also using a default service account that has a wide range of access rather than a more restricted scope of privileges. The VM is using a public IP address, allowing external actors to directly access it, and it has full access to all Google Cloud APIs.
 
 <h5>VM Remediation Plan</h5>
 
@@ -97,7 +97,7 @@ I need to tear this malware-ridden VM down, restore it from a recent clean snaps
 
 <h5>Firewall</h5>
 
-Lastly, I'll look at the details of the Firewall misconfigurations that Security Command Center found. I go back to the Findings page, uncheck Google compute instance and this time, check the box next to Google compute firewall. I also will take a look at findings from the last 30 days with this one, by changing the Time Range field.
+Lastly, I'll look at the details of the Firewall misconfigurations that Security Command Center found. I go back to the Findings page, uncheck <b>Google compute instance</b> and this time, check the box next to <b>Google compute firewall</b>. I also will take a look at findings from the last 30 days with this one, by changing the <b>Time Range field</b>.
 
 <p align="center">
 <br/>
@@ -114,21 +114,21 @@ I need to restrict SSH and RDP access so no unauthorized actors from the interne
 
 <h4>Contain</h4>
 
-Now that I know where the malware is, I can contain it by stopping the infected VM from running. In the Google Cloud Console, in the Navigation menu, I select Compute Engine, and then VM instances where I can view a list of the VMs in my VPC. There I see the infected cc-app-01.
+Now that I know where the malware is, I can contain it by stopping the infected VM from running. In the Google Cloud Console, in the <b>Navigation menu</b>, I select <b>Compute Engine</b>, and then <b>VM instances</b> where I can view a list of the VMs in my VPC. There I see the infected <b>cc-app-01</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/f2qbT73.png" height="100%" width="100%" alt="VM instances list"/>
 </p>
 
-I check-mark the filter box next to the cc-app-01 and click on the Stop button.
+I check-mark the filter box next to the cc-app-01 and click on the <b>Stop</b> button.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Utr5qkM.png" height="100%" width="100%" alt="Stopping the infected VM"/>
 </p>
 
-In the Stop warning box, I then click Stop again
+In the Stop warning box, I then click <b>Stop</b> again
 
 <p align="center">
 <br/>
@@ -146,28 +146,28 @@ After a few minutes, Google Cloud Console notifies me that the VM instance has b
 
 Since the malware is only affecting that one VM, it is now safe to spin up a clean version of the cc-app-01 VM from a recent backup, a snapshot.
 
-To do this, I click on the button + Create instance
+To do this, I click on the button <b>+ Create instance</b>
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/4ptOAph.png" height="100%" width="100%" alt="Create instance button"/>
 </p>
 
-I then give the clean recovery VM the name cc-app-02 to distinguish it from the infected VM that is stopped in my VM instances list.
+I then give the clean recovery VM the name <b>cc-app-02</b> to distinguish it from the infected VM that is stopped in my VM instances list.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/NqLP8fm.png" height="100%" width="100%" alt="Give unique name to recovered instance"/>
 </p>
 
-Under Machine type, I select a Shared-core, e2-medium
+Under Machine type, I select a <b>Shared-core, e2-medium</b>
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/eVmRzIr.png" height="100%" width="100%" alt="VM type"/>
 </p>
 
-Rather than spinning up this new VM with a new and empty Linux Debian image, now I identify the snapshot to recover to this VM by clicking on OS and Storage and then Change. I select the Snapshots tab and then in the Snapshot drop-down menu, I select cc-app01-snapshot, and then click Select.
+Rather than spinning up this new VM with a new and empty Linux Debian image, now I identify the snapshot to recover to this VM by clicking on <b>OS and Storage</b> and then <b>Change</b>. I select the Snapshots tab and then in the Snapshot drop-down menu, I select <b>cc-app01-snapshot</b>, and then click <b>Select</b>.
 
 <p align="center">
 <br/>
@@ -188,14 +188,14 @@ In the Networking section, I now assign the cc tag to this VM so that later when
 <img src="https://i.imgur.com/axp8W0m.png" height="100%" width="100%" alt="Assigning the cc tag to the VM"/>
 </p>
 
-I will now make sure that this restored VM is not assigned a public IP address that anyone from the internet can send packets to, so I expand the External IPv4 address drop-down menu and select None.
+I will now make sure that this restored VM is not assigned a public IP address that anyone from the internet can send packets to, so I expand the <b>External IPv4 address</b> drop-down menu and select <b>None</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/hCyji03.png" height="100%" width="100%" alt="Removing public IP address"/>
 </p>
 
-To assign it a more restricted service account, I change the account from default to a more tailored user service account, in this simulation, the Qwiklabs User Service Account. 
+To assign it a more restricted service account, I change the account from default to a more tailored user service account, in this simulation, the <b>Qwiklabs User Service Account</b>. 
 
 <p align="center">
 <br/>
@@ -223,28 +223,28 @@ And then I click on the cc-app-02 link in the VM instances list
 <img src="https://i.imgur.com/Ikk1vX7.png" height="100%" width="100%" alt="Click on the cc-app-02 link"/>
 </p>
 
-That takes me to the cc-app-02 instance page, where I click Edit
+That takes me to the cc-app-02 instance page, where I click <b>Edit</b>
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Y1qocN8.png" height="100%" width="100%" alt="Click edit on the VM page"/>
 </p>
 
-And then I scroll down to the Security and Access section where I see Turn on Secure Boot is unchecked
+And then I scroll down to the Security and Access section where I see <b>Turn on Secure Boot</b> is unchecked
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/lzYcd9V.png" height="100%" width="100%" alt="Unchecked Turn on Secure Boot"/>
 </p>
 
-I check the box next to Turn on Secure Boot and click Save
+I check the box next to <b>Turn on Secure Boot</b> and click <b>Save</b>
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/nNQAnLw.png" height="100%" width="100%" alt="Check the Turn on Secure Boot box"/>
 </p>
 
-With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking Start/Resume
+With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking <b>Start/Resume</b>
 
 <p align="center">
 <br/>
@@ -254,7 +254,7 @@ With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the bo
 
 <h4>Eradicate</h4>
 
-Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the three (more) dots in the Connect column on the cc-app-01 line, and click Delete.
+Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the <b>three (more) dots</b> in the <b>Connect</b> column on the cc-app-01 line, and click <b>Delete<b>.
 
 <p align="center">
 <br/>
@@ -272,7 +272,7 @@ I can see now that the infected app has been deleted from my VM instances list.
 
 I can now make sure that Cymbal Retail's internal data can't be accessed from the public internet by turning on the public access prevention feature on our exposed storage bucket and by setting a uniform bucket-level access control policy. 
 
-First thing that I do is navigate to the storage buckets page by using the Google Cloud Console's navigation menu, clicking on Cloud Storage, and then Buckets. This will show me a list of the buckets in Cymbal Retail's Google Cloud VPC. 
+First thing that I do is navigate to the storage buckets page by using the Google Cloud Console's navigation menu, clicking on <b>Cloud Storage</b>, and then <b>Buckets</b>. This will show me a list of the buckets in Cymbal Retail's Google Cloud VPC. 
 
 <p align="center">
 <br/>
@@ -288,21 +288,21 @@ I click on the misconfigured bucket name link which opens the bucket's page
 
 Inside of this publicly accessible bucket is a CSV file named myfile.csv - this is an artifact of the attack and contains the sensitive information that was dumped by the malicious attacker. 
 
-To close off access to this bucket so that members of the public internet cannot access its contents, I click on the Permissions tab and then in the Public Access tile, I click on Prevent public access.
+To close off access to this bucket so that members of the public internet cannot access its contents, I click on the <b>Permissions</b> tab and then in the <b>Public Access</b> tile, I click on <b>Prevent public access</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/o7b9xwJ.png" height="100%" width="100%" alt="Click on Prevent public access"/>
 </p>
 
-This opens a confirm box where I then click Confirm
+This opens a confirm box where I then click <b>Confirm</b>
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/6oX9klI.png" height="100%" width="100%" alt="Click on Confirm in the confirm box"/>
 </p>
 
-Next, I change the manner in which the access policy is applied to the bucket. It is currently set to Fine Grained which is for setting individual policies for individual objects in the bucket. I want to change it to Uniform so that the restricted access policy applies at the bucket-level to the bucket as a whole and to all objects inside it. 
+Next, I change the manner in which the access policy is applied to the bucket. It is currently set to <b>Fine Grained<b> which is for setting individual policies for individual objects in the bucket. I want to change it to <b>Uniform<b> so that the restricted access policy applies at the bucket-level to the bucket as a whole and to all objects inside it. 
 
 <p align="center">
 <br/>
@@ -311,21 +311,21 @@ Next, I change the manner in which the access policy is applied to the bucket. I
 
 I also want to restrict which authenticated users have access to the bucket and its contents. Currently, allUsers are listed as principals of the bucket but really, only certain groups in Cymbal Retail should have access to this bucket. 
 
-To do that, I find the allUsers line in the Bucket details Permissions list, check the box next to the allUsers principal and the edit pencil on that line next to the Inheritance column.
+To do that, I find the allUsers line in the Bucket details Permissions list, check the box next to the <b>allUsers</b> principal and the <b>edit pencil</b> on that line next to the Inheritance column.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/JgEV2kT.png" height="100%" width="100%" alt="Click on allUsers in the bucket Permissions list"/>
 </p>
 
-In the edit page that opens, to the right of the Storage Legacy Bucket Reader role, I click the trash can icon to delete the role and then I click Save.
+In the edit page that opens, to the right of the Storage Legacy Bucket Reader role, I click the <b>trash can icon</b> to delete the role and then I click <b>Save</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/MpBCVkt.png" height="100%" width="100%" alt="Delete allUsers role"/>
 </p>
 
-I then check to see that the allUsers Principal has been removed from the bucket Permissions list while others who should have access to the bucket are still on the list.
+I then check to see that the <b>allUsers</b> Principal has been removed from the bucket Permissions list while others who should have access to the bucket are still on the list.
 
 <p align="center">
 <br/>
@@ -336,21 +336,21 @@ I then check to see that the allUsers Principal has been removed from the bucket
 
 I can now finish the hardening remediation plan by limiting port access for RDP and SSH only to our Google Cloud Identity-Aware Proxy address range which is 35.235.240.0/20. This rule will also restrict RDP and SSH access to only machines in the "cc" tag group (which includes our restored VM cc-app-02). 
 
-To get to the misconfigured VPC Firewall rules, I go to the Google Cloud Console's Navigation menu, then I click on VPC network, and then Firewall.
+To get to the misconfigured VPC Firewall rules, I go to the Google Cloud Console's Navigation menu, then I click on <b>VPC network</b>, and then <b>Firewall</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/HURwArk.png" height="100%" width="100%" alt="Navigate to the Firewall ruleset"/>
 </p>
 
-I then click on + Create firewall policy to make the more restricted SSH and RDP firewall policy that I will call limit-ports. In the Firewall Rule Details form boxes, I provide a description and turn on logging so that going forward if anyone attempts to access our restored VM through an SSH or RDP connection, that we can audit how the Firewall allowed or denied them. We also specify that this rule only allows connections to VMs with the cc tag by typing cc into the Target Tags box. 
+I then click on <b>+ Create firewall policy</b> to make the more restricted SSH and RDP firewall policy that I will call <b>limit-ports</b>. In the Firewall Rule Details form boxes, I provide a description and turn on logging so that going forward if anyone attempts to access our restored VM through an SSH or RDP connection, that we can audit how the Firewall allowed or denied them. We also specify that this rule only allows connections to VMs with the cc tag by typing cc into the <b>Target Tags</b> box. 
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Ak1qAzM.png" height="100%" width="100%" alt="Create new firewall rule config page"/>
 </p>
 
-We then specify the allowed IP range that can connect to the cc-tagged VMs over SSH and RDP by typing 35.235.240.0/20 in the Source IPv4 ranges box and 22,3389 in the TCP Ports box and Create.
+We then specify the allowed IP range that can connect to the cc-tagged VMs over SSH and RDP by typing <b>35.235.240.0/20</b> in the Source IPv4 ranges box and <b>22,3389</b> in the TCP Ports box and <b>Create</b>.
 
 <p align="center">
 <br/>
@@ -364,14 +364,14 @@ Once the more restrictive SSH and RDP allow rule is created, I see it at the top
 <img src="https://i.imgur.com/c41fjzO.png" height="100%" width="100%" alt="New rule in the top of the firewall ruleset"/>
 </p>
 
-I am now free to delete the other more permissive SSH and RDP rules, and I will also delete the ingress ICMP rule from all public IP ranges which allows for external reconnaissance of our VPC through ping requests. I click on the filter boxes next to these three rules and click Delete.
+I am now free to delete the other more permissive SSH and RDP rules, and I will also delete the ingress ICMP rule from all public IP ranges which allows for external reconnaissance of our VPC through ping requests. I click on the filter boxes next to these three rules and click <b>Delete</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Z6pr0vn.png" height="100%" width="100%" alt="Firewall rules to delete are selected"/>
 </p>
 
-This triggers a Delete confirmation box where I click Delete again.
+This triggers a Delete confirmation box where I click <b>Delete</b> again.
 
 <p align="center">
 <br/>
