@@ -128,7 +128,7 @@ I check-mark the filter box next to the cc-app-01 and click on the <b>Stop</b> b
 <img src="https://i.imgur.com/Utr5qkM.png" height="100%" width="100%" alt="Stopping the infected VM"/>
 </p>
 
-In the Stop warning box, I then click <b>Stop</b> again
+In the Stop warning box, I then click <b>Stop</b> again.
 
 <p align="center">
 <br/>
@@ -146,7 +146,7 @@ After a few minutes, Google Cloud Console notifies me that the VM instance has b
 
 Since the malware is only affecting that one VM, it is now safe to spin up a clean version of the cc-app-01 VM from a recent backup, a snapshot.
 
-To do this, I click on the button <b>+ Create instance</b>
+To do this, I click on the button <b>+ Create instance</b>.
 
 <p align="center">
 <br/>
@@ -160,7 +160,7 @@ I then give the clean recovery VM the name <b>cc-app-02</b> to distinguish it fr
 <img src="https://i.imgur.com/NqLP8fm.png" height="100%" width="100%" alt="Give unique name to recovered instance"/>
 </p>
 
-Under Machine type, I select a <b>Shared-core, e2-medium</b>
+Under Machine type, I select a <b>Shared-core, e2-medium</b>.
 
 <p align="center">
 <br/>
@@ -216,35 +216,35 @@ To enable secure boot on the restored VM, I stop it.
 <img src="https://i.imgur.com/xYoU6Nq.png" height="100%" width="100%" alt="Stopping restored VM"/>
 </p>
 
-And then I click on the cc-app-02 link in the VM instances list
+And then I click on the cc-app-02 link in the VM instances list.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Ikk1vX7.png" height="100%" width="100%" alt="Click on the cc-app-02 link"/>
 </p>
 
-That takes me to the cc-app-02 instance page, where I click <b>Edit</b>
+That takes me to the cc-app-02 instance page, where I click <b>Edit</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/Y1qocN8.png" height="100%" width="100%" alt="Click edit on the VM page"/>
 </p>
 
-And then I scroll down to the Security and Access section where I see <b>Turn on Secure Boot</b> is unchecked
+And then I scroll down to the Security and Access section where I see <b>Turn on Secure Boot</b> is unchecked.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/lzYcd9V.png" height="60%" width="60%" alt="Unchecked Turn on Secure Boot"/>
 </p>
 
-I check the box next to <b>Turn on Secure Boot</b> and click <b>Save</b>
+I check the box next to <b>Turn on Secure Boot</b> and click <b>Save</b>.
 
 <p align="center">
 <br/>
 <img src="https://i.imgur.com/nNQAnLw.png" height="60%" width="60%" alt="Check the Turn on Secure Boot box"/>
 </p>
 
-With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking <b>Start/Resume</b>
+With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking <b>Start/Resume</b>.
 
 <p align="center">
 <br/>
@@ -279,7 +279,7 @@ First thing that I do is navigate to the storage buckets page by using the Googl
 <img src="https://i.imgur.com/YoIrSuW.png" height="100%" width="100%" alt="Storage buckets list"/>
 </p>
 
-I click on the misconfigured bucket name link which opens the bucket's page
+I click on the misconfigured bucket name link which opens the bucket's page.
 
 <p align="center">
 <br/>
@@ -295,7 +295,7 @@ To close off access to this bucket so that members of the public internet cannot
 <img src="https://i.imgur.com/o7b9xwJ.png" height="100%" width="100%" alt="Click on Prevent public access"/>
 </p>
 
-This opens a confirm box where I then click <b>Confirm</b>
+This opens a confirm box where I then click <b>Confirm</b>.
 
 <p align="center">
 <br/>
@@ -378,7 +378,7 @@ This triggers a Delete confirmation box where I click <b>Delete</b> again.
 <img src="https://i.imgur.com/ZWX3v4T.png" height="100%" width="100%" alt="Delete confirm page"/>
 </p>
 
-Once deleted, I see only the remaining more restrictive rules
+Once deleted, I see only the remaining more restrictive rules.
 
 <p align="center">
 <br/>
