@@ -1,4 +1,4 @@
-<h1>Incident Response to a Data Breach on Google Cloud Platform (GPC)</h1>
+<h1>Incident Response to a Data Breach on Google Cloud Platform (GCP)</h1>
 
 
 <h2>Description</h2>
