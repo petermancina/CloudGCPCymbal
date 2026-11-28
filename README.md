@@ -82,7 +82,7 @@ One thing is for sure, I need to remove public access to our internal data by di
 
 <h4>Compute Instance (VM)</h4>
 
-Next, I will look at the details about the Misconfigured Compute Instance. In the same console, I just unclick the <b>Google Cloud storage</b> bucket check in the <b>Resource Type</b> section of the <b>Quick filters</b> panel, and now check the box next to <b>Google compute instance</b>. 
+Next, I will look at the details about the misconfigured compute instance (the VM server). In the same console, I just unclick the <b>Google Cloud storage bucket</b> check in the <b>Resource Type</b> section of the <b>Quick filters</b> panel, and now check the box next to <b>Google compute instance</b>. 
 
 <p align="center">
 <br/>
