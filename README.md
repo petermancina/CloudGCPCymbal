@@ -19,7 +19,7 @@ The first thing I do is login to the company's Google Cloud Console for the VPC.
 </p>
 
 
-<h4>1a. Check the VPC Risk Misconfigurations List</h4>
+<h3>1a. Check the VPC Risk Misconfigurations List</h3>
 
 I then navigate to the Security Command Center to look at the risk exposure of this VPC in <b>Risk -> Misconfigurations</b> and see that there are high risk misconfiguration findings in the Firewall, a compute instance (a virtual machine/server), and a storage bucket. 
 
@@ -30,7 +30,7 @@ I then navigate to the Security Command Center to look at the risk exposure of t
 
 While there are also medium- and low-level findings, I want to hone in on the high-level findings first since that is likely the source of the unauthorized incursion into our VPC. 
 
-<h4>1b. Run a PCI DSS Compliance Scan</h4>
+<h3>1b. Run a PCI DSS Compliance Scan</h3>
 
 Also, since this compromise accessed systems that included credit card information of our customers, I am going to run a PCI DSS compliance scan and see where the VPC is out of compliance. PCI DSS stands for Payment Card Industry Data Security Standard and sets out various requirements for our company to securely handle customer payment-card information.
 
@@ -63,11 +63,11 @@ I then expand each of the <b>non-compliant</b> findings so I can see more detail
 Here I see that there are some logging issues we need to deal with, that there are some firewall rules that are allowing all IP addresses, including from the public internet, to use Remote Desktop Protocol (RDP) and Secure Shell (SSH) (ports 3389 and 22) to access our VPC, there are some roles that haven't been properly restricted to least privileges, and there isn't an appropriate firewall rule generally denying all traffic that hasn't been explicitly allowed to leave our network (a catch-all egress deny rule). From this, I'm already thinking that the RDP and SSH exposure, which allows users to take control of a machine from a remote location is the likely culprit for how the attackers got in. They probably brute forced one of those (tried millions of passwords with a password hacking tool to log in) and I need to close off all access to those ports for anyone who is not in our admin and security teams.
 
 
-<h4>1c. Get Detail on the High Risk Misconfigurations</h4>
+<h3>1c. Get Detail on the High Risk Misconfigurations</h3>
 
 Now that I have a sense of what is listed in the PCI DSS report, I will turn back to get more detail on the three high-level misconfiguration issues in the VPC: the storage bucket, the compute instance (VM), and the firewall. 
 
-<h5>Storage Bucket</h5>
+<h4>Storage Bucket</h4>
 
 First, I'll take a look at the storage bucket issues. In the Security Command Center, I go to <b>Findings</b>, and in the <b>Quick filters</b> panel, in the <b>Resource Type</b> section, I check the box <b>Google Cloud storage bucket</b>. There I see three entries - <b>Public bucket ACL</b> which means our storage bucket with our internal data is open for anyone on the internet to access (Yikes!!); <b>Bucket policy only disabled</b> (no one has set a policy to restrict access to this bucket); and <b>Bucket logging disabled</b>, so we have no way of tracking any activities on this bucket. This could have been our oversight in setting up this storage bucket or the attacker may have disabled logging so that their activities were not documented as they stole our internal data.
 
@@ -80,7 +80,7 @@ First, I'll take a look at the storage bucket issues. In the Security Command Ce
 
 One thing is for sure, I need to remove public access to our internal data by disabling public bucket access, and I need to set a uniform bucket level access policy to enforce that rule for all objects in the bucket so this type of data breach can't happen again.
 
-<h5>Compute Instance (VM)</h5>
+<h4>Compute Instance (VM)</h4>
 
 Next, I will look at the details about the Misconfigured Compute Instance. In the same console, I just unclick the <b>Google Cloud storage</b> bucket check in the <b>Resource Type</b> section of the <b>Quick filters</b> panel, and now check the box next to <b>Google compute instance</b>. 
 
@@ -91,11 +91,11 @@ Next, I will look at the details about the Misconfigured Compute Instance. In th
 
 In the Resource display name, I see that the problematic VM is <b>cc-app-01</b>, and it looks like it reached out to a bad web domain hosting malware and got infected. It also doesn't have secure boot enabled so if it is booted up, the system doesn't check if the code that it is booting is authorized, so malware can load at boot-time, compromising the VM. It's also using a default service account that has a wide range of access rather than a more restricted scope of privileges. The VM is using a public IP address, allowing external actors to directly access it, and it has full access to all Google Cloud APIs.
 
-<h5>VM Remediation Plan</h5>
+<h4>VM Remediation Plan</h4>
 
 I need to tear this malware-ridden VM down, restore it from a recent clean snapshot (backup) from before it was infected, set up secure boot, remove its public IP address, and modify its configurations to restrict its permissions and access to it. 
 
-<h5>Firewall</h5>
+<h4>Firewall</h4>
 
 Lastly, I'll look at the details of the Firewall misconfigurations that Security Command Center found. I go back to the Findings page, uncheck <b>Google compute instance</b> and this time, check the box next to <b>Google compute firewall</b>. I also will take a look at findings from the last 30 days with this one, by changing the <b>Time Range field</b>.
 
@@ -106,13 +106,13 @@ Lastly, I'll look at the details of the Firewall misconfigurations that Security
 
 Here I see again what I saw in the PCI DSS report - SSH and RDP are open to any IP address in our VPC over the internet, and I also see that firewall rule logging is disabled, so there's no record of which firewall rules have been applied and what traffic has been allowed or denied into our VPC. 
 
-<h5>Firewall Remediation Plan</h5>
+<h4>Firewall Remediation Plan</h4>
 
 I need to restrict SSH and RDP access so no unauthorized actors from the internet can use these protocols to break into our VPC and take control of our VMs. I also need to enable logging to see what external IPs are trying to break in. 
 
 <h3>Step 2: Contain, Restore, Eradicate</h3>
 
-<h4>Contain</h4>
+<h3>Contain</h3>
 
 Now that I know where the malware is, I can contain it by stopping the infected VM from running. In the Google Cloud Console, in the <b>Navigation menu</b>, I select <b>Compute Engine</b>, and then <b>VM instances</b> where I can view a list of the VMs in my VPC. There I see the infected <b>cc-app-01</b>.
 
@@ -142,7 +142,7 @@ After a few minutes, Google Cloud Console notifies me that the VM instance has b
 <img src="https://i.imgur.com/KeHycFZ.png" height="100%" width="100%" alt="VM list with infected instance stopped"/>
 </p>
 
-<h4>Restore</h4>
+<h3>Restore</h3>
 
 Since the malware is only affecting that one VM, it is now safe to spin up a clean version of the cc-app-01 VM from a recent backup, a snapshot.
 
@@ -252,7 +252,7 @@ With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the bo
 </p>
 
 
-<h4>Eradicate</h4>
+<h3>Eradicate</h3>
 
 Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the <b>three (more) dots</b> in the <b>Connect</b> column on the cc-app-01 line, and click <b>Delete<b>.
 
