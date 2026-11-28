@@ -76,7 +76,7 @@ First, I'll take a look at the storage bucket issues. In the Security Command Ce
 <img src="https://i.imgur.com/sAUdwjf.png" height="100%" width="100%" alt="Storage Bucket misconfigurations list"/>
 </p>
 
-<h5>Bucket Remediation Plan</h5>
+<h4>Bucket Remediation Plan</h4>
 
 One thing is for sure, I need to remove public access to our internal data by disabling public bucket access, and I need to set a uniform bucket level access policy to enforce that rule for all objects in the bucket so this type of data breach can't happen again.
 
