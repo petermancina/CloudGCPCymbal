@@ -268,6 +268,8 @@ I can see now that the infected app has been deleted from my VM instances list.
 <img src="https://i.imgur.com/rE5pH7Y.png" height="100%" width="100%" alt="Infected app has been deleted"/>
 </p>
 
+<b>Note:</b> In a real data breach concerning customer credit card information, we would want to preserve the evidence of the malware found on the VM and conduct static or dynamic analysis of it. We would also conduct digital forensics to see if anything can be gleaned about the attacker. This was a crime where customer credit card information was stolen and this VM is evidence. For the purpose of this lab walk-through and demonstrating the concept of VM immutability, the ease of eradicating malware and restoring VMs from snapshots, this walk-through does not examine the evidence preservation, chain-of-custody, or digital forensics processes.
+
 <h3>Step 3: Harden the Exposed Cloud Storage Bucket</h3>
 
 I can now make sure that Cymbal Retail's internal data can't be accessed from the public internet by turning on the public access prevention feature on our exposed storage bucket and by setting a uniform bucket-level access control policy. 
