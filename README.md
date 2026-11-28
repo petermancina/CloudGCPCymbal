@@ -25,7 +25,7 @@ I then navigate to the Security Command Center to look at the risk exposure of t
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/8z9ItAF.png" height="100%" width="100%" alt="Misconfigurations table"/>
+<img src="https://i.imgur.com/8z9ItAF.png" height="80%" width="80%" alt="Misconfigurations table"/>
 </p>
 
 While there are also medium- and low-level findings, I want to hone in on the high-level findings first since that is likely the source of the unauthorized incursion into our VPC. 
