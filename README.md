@@ -391,10 +391,6 @@ Once deleted, I see only the remaining more restrictive rules
 This walk-through of an incident investigation, containment, eradication, recovery, and configuration hardening in a Google Cloud VPC of a major global company demonstrates how misconfigurations of cloud resources and infrastructure can make it extremely easy for attackers to steal sensitive data. Here, the immutability of our compute resources made isolation, tear-down, and restoration very quick. This also shows how compliance scanning, in this case, PCI DSS scanning, of cloud resources can help prevent attacks such as these, and that remediation for least privilege access and zero trust through the native Google Cloud user interface is a pretty streamlined process. 
 
 
-#BREAK OUT BOXES
-<pre><b></b></pre>
-
-
 <!--
  ```diff
 - text in red
