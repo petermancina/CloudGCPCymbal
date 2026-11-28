@@ -21,7 +21,7 @@ The first thing I do is login to the company's Google Cloud Console for the VPC.
 
 <h4>1a. Check the VPC Risk Misconfigurations List</h4>
 
-I then navigate to the Security Command Center to look at the Risk exposure of this VPC in <b>Risk -> Misconfigurations</b> and see that there are High risk misconfiguration findings in the Firewall, a compute instance (a virtual machine/server), and a storage bucket. 
+I then navigate to the Security Command Center to look at the risk exposure of this VPC in <b>Risk -> Misconfigurations</b> and see that there are high risk misconfiguration findings in the Firewall, a compute instance (a virtual machine/server), and a storage bucket. 
 
 <p align="center">
 <br/>
