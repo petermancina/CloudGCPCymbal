@@ -167,7 +167,7 @@ Under Machine type, I select a <b>Shared-core, e2-medium</b>.
 <img src="https://i.imgur.com/eVmRzIr.png" height="100%" width="100%" alt="VM type"/>
 </p>
 
-Rather than spinning up this new VM with a new and empty Linux Debian image, now I identify the snapshot to recover to this VM by clicking on <b>OS and Storage</b> and then <b>Change</b>. I select the Snapshots tab and then in the Snapshot drop-down menu, I select <b>cc-app01-snapshot</b>, and then click <b>Select</b>.
+Rather than spinning up this new VM with a new and empty Linux Debian image, now I identify the snapshot to recover to this VM by clicking on <b>OS and Storage</b> and then <b>Change</b>. I select the <b>Snapshots</b> tab and then in the <b>Snapshot</b> drop-down menu, I select <b>cc-app01-snapshot</b>, and then click <b>Select</b>.
 
 <p align="center">
 <br/>
