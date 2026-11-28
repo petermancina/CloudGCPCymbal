@@ -63,7 +63,7 @@ I then expand each of the <b>non-compliant</b> findings so I can see more detail
 Here I see that there are some logging issues we need to deal with, that there are some firewall rules that are allowing all IP addresses, including from the public internet, to use Remote Desktop Protocol (RDP) and Secure Shell (SSH) (ports 3389 and 22) to access our VPC, there are some roles that haven't been properly restricted to least privileges, and there isn't an appropriate firewall rule generally denying all traffic that hasn't been explicitly allowed to leave our network (a catch-all egress deny rule). From this, I'm already thinking that the RDP and SSH exposure, which allows users to take control of a machine from a remote location is the likely culprit for how the attackers got in. They probably brute forced one of those (tried millions of passwords with a password hacking tool to log in) and I need to close off all access to those ports for anyone who is not in our admin and security teams.
 
 
-<h4>1c. Get Detail on the High Risk Misconfiguration Details</h4>
+<h4>1c. Get Detail on the High Risk Misconfigurations</h4>
 
 Now that I have a sense of what is listed in the PCI DSS report, I will turn back to get more detail on the three high-level misconfiguration issues in the VPC: the storage bucket, the compute instance (VM), and the firewall. 
 
