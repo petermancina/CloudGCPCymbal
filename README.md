@@ -32,7 +32,7 @@ While there are also medium- and low-level findings, I want to hone in on the hi
 
 <h3>1b. Run a PCI DSS Compliance Scan</h3>
 
-Also, since this compromise accessed systems that included credit card information of our customers, I am going to run a PCI DSS compliance scan and see where the VPC is out of compliance. PCI DSS stands for Payment Card Industry Data Security Standard and sets out various requirements for our company to securely handle customer payment-card information.
+Also, since this attacker accessed systems that included credit card information of our customers, I am going to run a PCI DSS compliance scan and see where the VPC is out of compliance. PCI DSS stands for Payment Card Industry Data Security Standard and sets out various requirements for our company to securely handle customer payment-card information.
 
 To do this in the Google Cloud Security Command Center, I click on the <b>Security menu</b>, then <b>Compliance</b>, and then in the <b>PCI DSS 3.2.1</b> tile, I click <b>View details</b>.
 
