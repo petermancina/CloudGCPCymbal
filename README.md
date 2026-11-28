@@ -302,7 +302,7 @@ This opens a confirm box where I then click <b>Confirm</b>
 <img src="https://i.imgur.com/6oX9klI.png" height="100%" width="100%" alt="Click on Confirm in the confirm box"/>
 </p>
 
-Next, I change the manner in which the access policy is applied to the bucket. It is currently set to <b>Fine Grained<b> which is for setting individual policies for individual objects in the bucket. I want to change it to <b>Uniform</b> so that the restricted access policy applies at the bucket-level to the bucket as a whole and to all objects inside it. 
+Next, I change the manner in which the access policy is applied to the bucket. It is currently set to <b>Fine Grained</b> which is for setting individual policies for individual objects in the bucket. I want to change it to <b>Uniform</b> so that the restricted access policy applies at the bucket-level to the bucket as a whole and to all objects inside it. 
 
 <p align="center">
 <br/>
