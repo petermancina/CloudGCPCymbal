@@ -254,7 +254,7 @@ With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the bo
 
 <h3>Eradicate</h3>
 
-Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the <b>three (more) dots</b> in the <b>Connect</b> column on the cc-app-01 line, and click <b>Delete<b>.
+Once the clean, restored instance is up, running, and validated following a secure boot process, it is safe to delete the infected instance, cc-app-01. I uncheck the box next to cc-app-02, check the box next to cc-app-01, click on the <b>three (more) dots</b> in the <b>Connect</b> column on the cc-app-01 line, and click <b>Delete</b>.
 
 <p align="center">
 <br/>
