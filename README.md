@@ -306,7 +306,7 @@ Next, I change the manner in which the access policy is applied to the bucket. I
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/rS5cfpA.png" height="100%" width="100%" alt="Click on Uniform radio button"/>
+<img src="https://i.imgur.com/rS5cfpA.png" height="60%" width="60%" alt="Click on Uniform radio button"/>
 </p>
 
 I also want to restrict which authenticated users have access to the bucket and its contents. Currently, allUsers are listed as principals of the bucket but really, only certain groups in Cymbal Retail should have access to this bucket. 
@@ -322,7 +322,7 @@ In the edit page that opens, to the right of the Storage Legacy Bucket Reader ro
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/MpBCVkt.png" height="100%" width="100%" alt="Delete allUsers role"/>
+<img src="https://i.imgur.com/MpBCVkt.png" height="60%" width="60%" alt="Delete allUsers role"/>
 </p>
 
 I then check to see that the <b>allUsers</b> Principal has been removed from the bucket Permissions list while others who should have access to the bucket are still on the list.
@@ -347,14 +347,14 @@ I then click on <b>+ Create firewall policy</b> to make the more restricted SSH 
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/Ak1qAzM.png" height="100%" width="100%" alt="Create new firewall rule config page"/>
+<img src="https://i.imgur.com/Ak1qAzM.png" height="60%" width="60%" alt="Create new firewall rule config page"/>
 </p>
 
 We then specify the allowed IP range that can connect to the cc-tagged VMs over SSH and RDP by typing <b>35.235.240.0/20</b> in the Source IPv4 ranges box and <b>22,3389</b> in the TCP Ports box and <b>Create</b>.
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/DHzazXo.png" height="100%" width="100%" alt="Specify the allowed range and ports"/>
+<img src="https://i.imgur.com/DHzazXo.png" height="60%" width="60%" alt="Specify the allowed range and ports"/>
 </p>
 
 Once the more restrictive SSH and RDP allow rule is created, I see it at the top of the VPC firewall rule set.
