@@ -234,21 +234,21 @@ And then I scroll down to the Security and Access section where I see <b>Turn on
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/lzYcd9V.png" height="100%" width="100%" alt="Unchecked Turn on Secure Boot"/>
+<img src="https://i.imgur.com/lzYcd9V.png" height="60%" width="60%" alt="Unchecked Turn on Secure Boot"/>
 </p>
 
 I check the box next to <b>Turn on Secure Boot</b> and click <b>Save</b>
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/nNQAnLw.png" height="100%" width="100%" alt="Check the Turn on Secure Boot box"/>
+<img src="https://i.imgur.com/nNQAnLw.png" height="60%" width="60%" alt="Check the Turn on Secure Boot box"/>
 </p>
 
 With Secure Boot enabled, I restart the restored cc-app-02 VM by checking the box next to cc-app-02 and clicking <b>Start/Resume</b>
 
 <p align="center">
 <br/>
-<img src="https://i.imgur.com/yZt6kMH.png" height="100%" width="100%" alt="Restart the restored VM"/>
+<img src="https://i.imgur.com/yZt6kMH.png" height="60%" width="60%" alt="Restart the restored VM"/>
 </p>
 
 
